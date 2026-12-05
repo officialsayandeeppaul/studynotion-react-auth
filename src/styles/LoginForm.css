@@ -1,0 +1,140 @@
+.login-form {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.login-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 440px;
+}
+
+.form-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  text-align: left;
+}
+
+.form-label p {
+  margin-bottom: 2px;
+}
+
+.form-label p {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.form-label p sup {
+  color: var(--accent);
+}
+
+.form-label input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text-h);
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.form-label input::placeholder {
+  color: #7a705f;
+}
+
+.form-label input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field input {
+  padding-right: 42px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  color: #7a705f;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.toggle-password:hover {
+  color: var(--accent);
+}
+
+.forgot-password-link {
+  align-self: flex-end;
+  text-decoration: none;
+}
+
+.forgot-password-link p {
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.forgot-password-link:hover p {
+  text-decoration: underline;
+}
+
+/* ---------- Validation messages (shared by Login + SignUp) ---------- */
+.form-label input.input-error {
+  border-color: var(--error);
+  box-shadow: none;
+}
+
+.form-label input.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(255, 107, 94, 0.25);
+}
+
+.error-text,
+.success-text {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.error-text {
+  color: var(--error);
+}
+
+.success-text {
+  color: var(--accent);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .login-form form {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-label input {
+    padding: 11px 12px;
+    font-size: 16px; /* 16px stops iOS from zooming on focus */
+  }
+
+  .form-label .password-field input {
+    padding-right: 42px;
+  }
+}

@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root {
+  /* Black + Yellow/Golden theme (matches the retro button) */
+  --text: #b5aa98;
+  --text-h: #fdf6e3;
+  --bg: #0b0a08;
+  --border: #2b2618;
+  --code-bg: #15130e;          /* card / surface */
+  --input-bg: #1c1912;
+  --accent: #f4b942;           /* golden */
+  --accent-light: #ffd873;
+  --accent-dark: #e8a52e;
+  --accent-ink: #3e2412;       /* dark brown text on gold */
+  --accent-bg: rgba(244, 185, 66, 0.12);
+  --accent-border: rgba(244, 185, 66, 0.5);
+  --gold-gradient: linear-gradient(180deg, #ffd873 0%, #f4b942 55%, #e8a52e 100%);
+  --error: #ff6b5e;
+  --social-bg: rgba(47, 48, 58, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.5) 0 10px 15px -3px, rgba(0, 0, 0, 0.3) 0 4px 6px -2px;
+
+  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+
+body {
+  margin: 0;
+}
+
+#root {
+  font-family: var(--sans);
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1126px) {
+  #root {
+    border-inline: none;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 28px;
+    letter-spacing: -0.8px;
+  }
+}
+
+/* ---------- Fit every page inside one screen (100vh) ---------- */
+html,
+body {
+  background: var(--bg);
+  overflow-x: hidden;          /* never scroll sideways */
+}
+
+#root {
+  height: 100svh;            /* app is exactly one screen tall */
+  min-height: 0;
+}
+
+/* content area under the navbar takes the remaining height and scrolls
+   internally only if it really doesn't fit (e.g. small phones) */
+#root > .page,
+#root > .template-wrapper {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;          /* only vertical scroll, never horizontal */
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------- Hide scrollbar everywhere (scrolling still works) ---------- */
+* {
+  scrollbar-width: none;       /* Firefox + modern Chrome/Edge */
+  -ms-overflow-style: none;    /* old Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none;               /* older Chrome, Safari */
+}
+
+/* Chrome autofill paints inputs light blue - keep them dark/gold */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-h);
+  -webkit-box-shadow: 0 0 0 1000px var(--input-bg) inset;
+  caret-color: var(--text-h);
+  transition: background-color 9999s ease-out 0s;
+}
